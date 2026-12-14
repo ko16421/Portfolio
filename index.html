@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kate Osborne · Portfolio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home">
+        KO
+        <i>✳</i>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About me</a>
+      </nav>
+    </header>
+    <main></main>
+    <footer>
+      <a href="#home">Kate Osborne ↑</a>
+      <div>
+        <button onclick="contact('LinkedIn')">LinkedIn ↗</button>
+        <a href="https://github.com/ko16421">GitHub ↗</a>
+        <button onclick="contact('Email')">Email ↗</button>
+      </div>
+    </footer>
+    <dialog>
+      <p></p>
+      <button onclick="this.parentNode.close()">Close ×</button>
+    </dialog>
+    <!-- Home page and education -->
+    <template id="home-page">
+      <div class="hero">
+        <div class="orbit">
+          <svg
+            class="portrait"
+            viewBox="0 0 200 200"
+            role="img"
+            aria-label="Illustrated portrait placeholder"
+          >
+            <circle
+              cx="100"
+              cy="102"
+              r="92"
+              fill="#ffdfa1"
+              stroke="#302336"
+              stroke-width="2"
+            />
+            <g
+              stroke="#302336"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path
+                fill="#553635"
+                d="M39 161Q27 142 40 102Q28 21 96 23Q165 19 158 99Q173 143 157 162Z"
+              />
+              <path
+                fill="#a387eb"
+                d="M36 168Q47 135 99 135Q150 135 164 168Q100 224 36 168Z"
+              />
+              <path
+                fill="#ffcbac"
+                d="M81 115V140Q99 167 118 140V115M54 81Q86 74 103 45Q115 72 146 77V94Q142 134 100 135Q57 132 54 81Z"
+              />
+              <path d="M79 86v6m42-6v6" stroke-width="5" />
+              <path d="M90 111q10 9 20 0M70 76l12-3m36 0 12 3" fill="none" />
+              <path stroke="#f99789" stroke-width="6" d="M68 101h9m46 0h9" />
+              <path
+                fill="#fffdf5"
+                d="M154 112l6 17 17 6-17 6-6 17-6-17-17-6 17-6ZM33 22l6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"
+              />
+            </g>
+          </svg>
+          <div class="links">
+            <a href="#university">
+              <b>✦</b>
+              MSc CS · Distinction
+            </a>
+            <a href="#hackathon">
+              <b>★</b>
+              3× Hackathon winner
+            </a>
+            <a href="#experience">
+              <b>✚</b>
+              2 years in the NHS
+            </a>
+            <a href="#club">
+              <b>♡</b>
+              Community organiser
+            </a>
+          </div>
+        </div>
+        <h1>
+          Kate
+          <em>Osborne</em>
+        </h1>
+        <p>
+          Former NHS speech and language therapist moving into product
+          management. I build tools for communication, connection and everyday
+          life.
+        </p>
+      </div>
+      <div class="line">
+        <h2>Featured projects</h2>
+        <div class="controls">
+          <button aria-label="Previous project" onclick="rotate(-1)">←</button>
+          <button id="motion"></button>
+          <button aria-label="Next project" onclick="rotate(1)">→</button>
+        </div>
+      </div>
+      <div
+        class="grid featured"
+        role="region"
+        aria-label="Featured projects"
+      ></div>
+      <a href="#projects">View all projects →</a>
+      <section id="experience">
+        <h2>Education & experience</h2>
+        <div class="row">
+          <strong>MSc Computer Science</strong>
+          <p>Queen Mary University of London · Distinction</p>
+        </div>
+        <div class="row">
+          <strong>NHS · Two years</strong>
+          <p>
+            Speech and language therapist working with people with varied
+            communication needs.
+          </p>
+        </div>
+        <div class="row">
+          <strong>MSc Speech and Language Therapy</strong>
+          <p>Distinction</p>
+        </div>
+        <div class="row">
+          <strong>BA French and Spanish</strong>
+          <p>First-class honours</p>
+        </div>
+      </section>
+    </template>
+    <!-- About me and contact -->
+    <template id="about-page">
+      <section>
+        <small>London, UK</small>
+        <h1>
+          About
+          <em>me</em>
+        </h1>
+        <p>
+          I came to product through languages, clinical practice and computer
+          science.
+          <br />
+          What ties them together for me is an interest in how people
+          communicate.
+        </p>
+        <div class="tabs">
+          <a href="#club">Community</a>
+          <a href="#skills">Skills</a>
+          <a href="#interests">Interests</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </section>
+      <section id="club">
+        <h2>Community & learning</h2>
+        <div class="row">
+          <strong>Book club organiser</strong>
+          <p>
+            I bring readers together to discuss books, from contemporary picks
+            to The Picture of Dorian Gray. Choosing our next read inspired my
+            <a href="#vote">voting project ↗</a>
+            .
+          </p>
+        </div>
+        <div class="row">
+          <strong>Language learning</strong>
+          <p>
+            I’m working on a language learning app that pairs spoken practice
+            with regional culture.
+          </p>
+        </div>
+      </section>
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="row">
+          <strong>Tools & frameworks</strong>
+          <p>Python, SQL, React, FastAPI, Git, Figma, ChromaDB and Ollama</p>
+        </div>
+        <div class="row">
+          <strong>Research & delivery</strong>
+          <p>
+            Prototyping, user evaluation, data analysis and project coordination
+          </p>
+        </div>
+        <div class="row">
+          <strong>Working with people</strong>
+          <p>
+            Adapting communication, facilitating discussions and pitching ideas
+          </p>
+        </div>
+        <div class="row">
+          <strong>Languages</strong>
+          <p>English, French and Spanish</p>
+        </div>
+      </section>
+      <section id="interests">
+        <h2>Outside work</h2>
+        <p>Origami, gaming, the gym, reading, Greek mythology and pixel art.</p>
+      </section>
+      <section id="contact">
+        <h2>Get in touch</h2>
+        <div class="tabs">
+          <button onclick="contact('LinkedIn')">LinkedIn ↗</button>
+          <button onclick="contact('Email')">Email ↗</button>
+        </div>
+      </section>
+    </template>
+    <!-- Project categories -->
+    <template id="projects-page">
+      <section>
+        <h1>Projects</h1>
+        <div class="tabs">
+          <a href="#hackathon">Hackathons ↓</a>
+          <a href="#personal">Personal ↓</a>
+          <a href="#university">University ↓</a>
+        </div>
+      </section>
+      <section id="hackathon">
+        <h2>Hackathons</h2>
+        <div class="grid"></div>
+      </section>
+      <section id="personal">
+        <h2>Personal</h2>
+        <div class="grid"></div>
+      </section>
+      <section id="university">
+        <h2>University</h2>
+        <div class="grid"></div>
+      </section>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,386 @@
+/* Layout, typography and navigation */
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: auto;
+  background: #fffcf6;
+  color: #282339;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
+}
+header,
+main,
+footer {
+  width: min(1120px, 92%);
+  margin: auto;
+}
+header,
+footer,
+.line,
+nav,
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header {
+  height: 88px;
+}
+nav {
+  gap: 32px;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  background: none;
+  font: inherit;
+  border: none;
+  padding: 0;
+}
+a:hover,
+button:hover,
+.on {
+  color: #7049ab;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.logo {
+  font: bold 31px Georgia;
+  letter-spacing: -3px;
+}
+.logo i,
+em {
+  color: #7451ab;
+}
+nav,
+footer {
+  font-size: 15px;
+} /* Introduction */
+.hero {
+  text-align: center;
+  background:
+    linear-gradient(#ffffff52 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff52 1px, transparent 1px), #eae2fc;
+  background-size: 32px 32px;
+  border-radius: 30px;
+  padding: 38px 0 42px;
+}
+.orbit {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+}
+.portrait {
+  width: 196px;
+  display: block;
+  margin: auto;
+}
+.links a {
+  position: absolute;
+  top: 13%;
+  right: 68%;
+  background: #fffdf9;
+  border: 1.3px solid;
+  border-radius: 40px;
+  padding: 9px 16px;
+  font-size: 15px;
+  box-shadow: 2px 3px #33284a;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+.links a:nth-child(even) {
+  right: auto;
+  left: 68%;
+  transform: rotate(4deg);
+}
+.links a:nth-child(n + 3) {
+  top: 65%;
+  transform: rotate(3deg);
+}
+.links a:last-child {
+  transform: rotate(-3deg);
+}
+.links a:hover {
+  transform: translateY(-4px);
+  text-decoration: none;
+}
+.links b {
+  color: #7451ab;
+  margin-right: 6px;
+}
+h1,
+h2,
+h3 {
+  font: normal clamp(46px, 7vw, 88px)/1.08 Georgia;
+  letter-spacing: -0.055em;
+  margin: 12px 0;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+h3 {
+  font-size: 29px;
+}
+.hero p {
+  font-size: 19px;
+  max-width: 560px;
+  margin: 12px auto 0;
+  padding: 0 14px;
+}
+.line {
+  margin: 46px 0 20px;
+}
+.controls button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid;
+  border-radius: 50%;
+  font-size: 23px;
+}
+.controls button:hover {
+  background: #eae2fc;
+  text-decoration: none;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.art {
+  display: block;
+  width: 100%;
+  border-radius: 19px;
+}
+.card:hover .art {
+  transform: translateY(-4px);
+}
+.card:hover {
+  text-decoration: none;
+}
+.card p,
+p {
+  margin: 8px 0 20px;
+  color: #514c60;
+}
+.card h3 {
+  margin-top: 19px;
+}
+.card h3 span {
+  float: right;
+  font: 22px Arial;
+}
+.row,
+footer {
+  border-top: 1px solid #cdc6cd;
+  padding: 23px 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+.row p {
+  margin: 0;
+}
+footer {
+  margin-top: 70px;
+  flex-wrap: wrap;
+}
+footer div {
+  display: flex;
+  gap: 16px;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 24px 0;
+}
+section {
+  scroll-margin-top: 22px;
+  margin: 55px auto;
+}
+article {
+  max-width: 800px;
+  margin: 45px auto;
+}
+article p {
+  font-size: 19px;
+}
+article .art {
+  max-height: 330px;
+  margin: 32px auto;
+}
+small {
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #70528e;
+}
+dialog {
+  background: #fffcf6;
+  border-radius: 20px;
+  border: 1px solid;
+  max-width: min(90%, 400px);
+  padding: 30px;
+}
+dialog::backdrop {
+  background: #24133666;
+}
+@media (max-width: 820px) {
+  .links a:nth-child(n) {
+    position: static;
+    transform: none;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+  .links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px auto;
+    max-width: 410px;
+  }
+  .portrait {
+    width: 150px;
+  }
+  .hero {
+    padding: 24px 4px;
+  }
+  .hero p {
+    font-size: 16px;
+  }
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .controls {
+    gap: 6px;
+  }
+  nav {
+    gap: 15px;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .featured .card:not(:first-child) {
+    display: none;
+  }
+  .links a:nth-child(n) {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .line {
+    gap: 5px;
+    margin-top: 25px;
+  }
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+  header {
+    height: 72px;
+  }
+  footer div {
+    gap: 10px;
+  }
+}
+
+/* Lavender surround and featured carousel */
+html {
+  background: #dcd6f2;
+  padding: clamp(9px, 2.6vw, 50px);
+}
+body {
+  max-width: 1260px;
+  border-radius: 34px;
+  padding: 0 0 12px;
+  background: #fffcf6;
+}
+.featured.grid {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  height: clamp(325px, 34vw, 420px);
+  touch-action: pan-y;
+  user-select: none;
+  mask-image: linear-gradient(90deg, transparent, #000 4% 96%, transparent);
+}
+.grid.featured .card:nth-child(n) {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  background: #fffefa;
+  border: 1px solid #372c4930;
+  border-radius: 23px;
+  padding: 10px;
+  box-shadow: 0 10px 18px #3c2d5714;
+}
+.featured h3,
+.featured p {
+  margin: 10px 8px;
+}
+.featured p {
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 4.2em;
+}
+.controls {
+  gap: 8px;
+}
+#motion {
+  font: 16px Arial;
+}
+.line {
+  margin-bottom: 0;
+}
+@media (max-width: 820px) {
+  .grid.featured .card:nth-child(n) {
+    width: min(73%, 300px);
+  }
+  .featured.grid {
+    height: 355px;
+  }
+  .controls button {
+    width: 34px;
+    height: 34px;
+  }
+  .line h2 {
+    font-size: 24px;
+  }
+  body {
+    border-radius: 22px;
+  }
+}
+@media (max-width: 480px) {
+  .line {
+    flex-wrap: wrap;
+  }
+  .featured p {
+    font-size: 14px;
+  }
+  .featured h3 {
+    font-size: 19px;
+  }
+  .line h2 {
+    font-size: 20px;
+  }
+  .controls {
+    gap: 4px;
+  }
+}
