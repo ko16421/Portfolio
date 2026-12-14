@@ -81,13 +81,13 @@ function art(k) {
   );
 }
 // Choose the featured projects here.
-let picks = ["gifter", "aac", "gym"],
+let picks = ["gifter", "aac", "gym", "amytis"],
   main = document.querySelector("main");
 function cards(arr) {
   return arr
     .map(
       (k) =>
-        '<a class=card href="#' +
+        '<a class=card href="projects.html?project=' +
         k +
         '">' +
         art(k) +
@@ -99,170 +99,154 @@ function cards(arr) {
     )
     .join("");
 }
-// Carousel motion, swiping and keyboard controls
-let rotate,
-  stop = () => {};
-function mount() {
-  stop();
-  const el = document.querySelector(".featured");
-  if (!el) return;
-  const btn = document.querySelector("#motion"),
-    reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let x = 0,
-    to = 0,
-    auto = !reduced,
-    last = performance.now(),
-    id,
-    start = null,
-    drag = false,
-    hover = false;
-  const all = [...el.children];
-  function play(v) {
-    auto = v;
-    btn.textContent = v ? "Ⅱ" : "▶";
-    btn.setAttribute("aria-label", v ? "Pause rotation" : "Play rotation");
-  }
-  play(auto);
-  btn.onclick = () => play(!auto);
-  rotate = (n) => {
-    play(false);
-    to = Math.round(to) + n;
-  };
-  function tick(now) {
-    let dt = Math.min(50, now - last);
-    last = now;
-    if (auto && !hover && start === null) to += dt / 4200;
-    x += (to - x) * (reduced ? 1 : 1 - Math.exp(-dt / 125));
-    const width = el.clientWidth,
-      unit = all[0].offsetWidth;
-    all.forEach((card, i) => {
-      let d = ((((i - x + 4.5) % 9) + 9) % 9) - 4.5,
-        a = d * 0.57;
-      let z = (Math.cos(a) - 1) * unit * 1.85;
-      card.style.transform =
-        "translate(-50%,-50%) perspective(" +
-        unit * 3.7 +
-        "px) translate3d(" +
-        unit * 1.87 * Math.sin(a) +
-        "px,0," +
-        z +
-        "px) rotateY(" +
-        -a * 0.75 +
-        "rad)";
-      card.style.opacity = Math.max(
-        0,
-        1 - Math.abs(d) * 0.16 - Math.max(0, Math.abs(d) - 2) * 1.5,
-      );
-      card.style.zIndex = 100 - Math.round(Math.abs(d) * 20);
-      card.style.pointerEvents = Math.abs(d) < 2.4 ? "auto" : "none";
-      card.tabIndex = Math.abs(d) < 0.5 ? 0 : -1;
-      card.setAttribute("aria-hidden", String(Math.abs(d) >= 1.5));
+// Only initialise the carousel on the home page.
+const track = document.querySelector(".featured");
+if (track) setupCarousel(track);
+
+function setupCarousel(track) {
+  // Keep the heading in place and move its arrows over the cards.
+  const stage = document.createElement("div");
+  stage.className = "project-stage";
+  track.before(stage);
+  const controls = document.querySelector(".line .controls") || document.createElement("div");
+  controls.className = "controls";
+  controls.innerHTML = `
+    <button type="button" aria-label="Previous project">←</button>
+    <button type="button" aria-label="Next project">→</button>
+  `;
+  stage.append(controls, track);
+  track.className = "project-track";
+  track.innerHTML = cards(picks);
+
+  const items = Array.from(track.children);
+  const count = items.length;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const secondsPerCard = 5;
+  let position = 0;
+  let target = 0;
+  let hovered = false;
+  let drag = null;
+  let moved = false;
+  let resumeAt = 0;
+  let lastTime = performance.now();
+
+  function draw() {
+    const width = items[0].offsetWidth;
+    items.forEach((card, index) => {
+      // Wrap the distance around the circle, even after many rotations.
+      const offset = index - position;
+      const distance = offset - count * Math.round(offset / count);
+      const depth = Math.abs(distance);
+      const centre = index === ((Math.round(position) % count) + count) % count;
+      const x = width * distance * (1.05 - 0.22 * Math.min(depth, 1));
+      const scale = 1 - 0.18 * depth;
+      card.style.transform = `translateX(${x}px) scale(${scale})`;
+      card.style.zIndex = Math.round(10 - depth * 5);
+      card.style.setProperty("--wash", Math.min(0.92, depth * 0.62));
+      card.tabIndex = centre ? 0 : -1;
+      card.setAttribute("aria-hidden", String(!centre));
     });
-    id = requestAnimationFrame(tick);
   }
-  el.onpointerenter = (e) => (hover = e.pointerType === "mouse");
-  el.onpointerleave = () => (hover = false);
-  el.onfocusin = () => play(false);
-  el.ondragstart = () => false;
-  el.onpointerdown = (e) => {
-    start = [e.clientX, x];
-    drag = false;
-  };
-  el.onpointermove = (e) => {
-    if (!start) return;
-    let dx = start[0] - e.clientX;
-    if (Math.abs(dx) > 6 || drag) {
-      drag = true;
-      play(false);
-      el.setPointerCapture(e.pointerId);
-      x = to = start[1] + dx / all[0].offsetWidth;
-    }
-  };
-  el.onlostpointercapture =
-    el.onpointercancel =
-    el.onpointerup =
-      () => {
-        if (drag) to = Math.round(x);
-        start = null;
-      };
-  el.onclick = (e) => {
-    let i = all.indexOf(e.target.closest("a"));
-    if (i < 0) return;
-    let d = ((((i - x + 4.5) % 9) + 9) % 9) - 4.5;
-    if ((drag && e.detail) || Math.abs(d) > 0.5) {
-      e.preventDefault();
-      if (!drag) {
-        play(false);
-        to = x + d;
-      }
-    }
-  };
-  function keys(e) {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      rotate(e.key === "ArrowRight" ? 1 : -1);
-      btn.focus({ preventScroll: true });
-    }
+
+  function moveBy(step) {
+    target = Math.round(target) + step;
+    resumeAt = performance.now() + 5000;
   }
-  window.addEventListener("keydown", keys);
-  stop = () => {
-    cancelAnimationFrame(id);
-    window.removeEventListener("keydown", keys);
+
+  controls.firstElementChild.onclick = () => moveBy(-1);
+  controls.lastElementChild.onclick = () => moveBy(1);
+  stage.onkeydown = (event) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      const next = event.key === "ArrowRight";
+      (next ? controls.lastElementChild : controls.firstElementChild).focus();
+      moveBy(next ? 1 : -1);
+    }
   };
-  tick(last);
+
+  // Hold still while someone reads a card or uses the keyboard.
+  stage.onpointerenter = event => { hovered = event.pointerType === "mouse"; };
+  stage.onpointerleave = () => { hovered = false; };
+  track.ondragstart = () => false;
+  track.onpointerdown = event => {
+    drag = { start: event.clientX, position };
+    moved = false;
+  };
+  track.onpointermove = event => {
+    if (!drag) return;
+    const dx = drag.start - event.clientX;
+    if (Math.abs(dx) < 6 && !moved) return;
+    moved = true;
+    track.setPointerCapture(event.pointerId);
+    position = target = drag.position + dx / items[0].offsetWidth;
+  };
+  track.onpointerup = track.onpointercancel = track.onlostpointercapture = () => {
+    if (drag && moved) moveBy(0);
+    drag = null;
+  };
+  track.onclick = event => {
+    const card = event.target.closest(".card");
+    if (!card) return;
+    if (moved && event.detail) {
+      event.preventDefault();
+    } else if (card.tabIndex !== 0) {
+      event.preventDefault();
+      moveBy(card.getBoundingClientRect().left < track.getBoundingClientRect().left + track.clientWidth / 2 - card.getBoundingClientRect().width / 2 ? -1 : 1);
+    }
+  };
+
+  function animate(now) {
+    const elapsed = Math.min(50, now - lastTime);
+    lastTime = now;
+    const reading = hovered || stage.matches(":focus-within");
+    if (!reduced && !reading && !drag && now > resumeAt) {
+      target += elapsed / (secondsPerCard * 1000);
+    }
+    position += (target - position) * (reduced ? 1 : 1 - Math.exp(-elapsed / 115));
+    draw();
+    requestAnimationFrame(animate);
+  }
+  animate(lastTime);
 }
-// Display the page selected in the URL.
-function render() {
-  let k = location.hash.slice(1) || "home",
-    a = data[k],
-    page = ["about", "club", "skills", "interests", "contact"].includes(k)
-      ? "about"
-      : ["home", "experience"].includes(k)
-        ? "home"
-        : "projects";
-  document
-    .querySelectorAll("nav a")
-    .forEach((l) => l.classList.toggle("on", l.hash == "#" + page));
-  main.innerHTML = document.querySelector("#" + page + "-page").innerHTML;
-  if (page === "home") {
-    // Repeat the projects to make the loop seamless.
-    main.querySelector(".featured").innerHTML = cards([
-      ...picks,
-      ...picks,
-      ...picks,
-    ]);
-  } else if (Object.hasOwn(data, k)) {
-    main.innerHTML =
-      '<article><a href="#projects">← All projects</a><h1>' +
-      a[0] +
-      "</h1><p>" +
-      a[1] +
-      "</p>" +
-      art(k) +
-      (a[2]
-        ? "<small>" +
-          a[2] +
-          "</small><p>" +
-          a[3] +
-          "</p><h2>" +
-          a[4] +
-          "</h2><p>" +
-          a[5] +
-          "</p><h2>" +
-          a[6] +
-          "</h2><p>" +
-          a[7] +
-          "</p>"
-        : "<p>Mock-up · Project details and screenshots to follow.</p>") +
-      '<a href="#projects">Explore more projects →</a></article>';
-  } else if (page === "projects") {
-    for (const [id, list] of Object.entries(groups)) {
-      main.querySelector("#" + id + " .grid").innerHTML = cards(list);
-    }
+
+// Projects page: a link like projects.html?project=gym selects one project.
+// Without a project in the URL, fill each category in projects.html.
+const project = new URLSearchParams(window.location.search).get("project");
+
+if (main && project && Object.hasOwn(data, project)) {
+  showProject(project);
+} else {
+  for (const [category, projects] of Object.entries(groups)) {
+    const grid = document.querySelector("#" + category + " .grid");
+    if (grid) grid.innerHTML = cards(projects);
   }
-  mount();
-  scrollTo(0, 0);
-  document.getElementById(k)?.scrollIntoView();
 }
-window.onhashchange = render;
-render();
+
+// Show the selected project while leaving the header and footer in place.
+function showProject(id) {
+  const [title, summary, label, intro, heading1, text1, heading2, text2] = data[id];
+  document.title = title + " | Kate Osborne";
+
+  let details = "<p>Mock-up · Project details and screenshots to follow.</p>";
+  if (label) {
+    details = `
+      <small>${label}</small>
+      <p>${intro}</p>
+      <h2>${heading1}</h2>
+      <p>${text1}</p>
+      <h2>${heading2}</h2>
+      <p>${text2}</p>
+    `;
+  }
+
+  main.innerHTML = `
+    <article>
+      <a href="projects.html">← All projects</a>
+      <h1>${title}</h1>
+      <p>${summary}</p>
+      ${art(id)}
+      ${details}
+      <a href="projects.html">Explore more projects →</a>
+    </article>
+  `;
+}

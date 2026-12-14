@@ -45,7 +45,7 @@ button {
   border: none;
   padding: 0;
 }
-a:hover,
+a:not(.logo):hover,
 button:hover,
 .on {
   color: #7049ab;
@@ -60,6 +60,7 @@ button:hover,
 em {
   color: #7451ab;
 }
+
 nav,
 footer {
   font-size: 15px;
@@ -80,6 +81,7 @@ footer {
 }
 .portrait {
   width: 196px;
+  border-radius: 50%;
   display: block;
   margin: auto;
 }
