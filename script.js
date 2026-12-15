@@ -91,7 +91,7 @@ function cards(arr) {
         k +
         '">' +
         art(k) +
-        "<h3><span>↗</span>" +
+        "<h3><span></span>" +
         data[k][0] +
         "</h3><p>" +
         data[k][1] +
@@ -111,8 +111,8 @@ function setupCarousel(track) {
   const controls = document.querySelector(".line .controls") || document.createElement("div");
   controls.className = "controls";
   controls.innerHTML = `
-    <button type="button" aria-label="Previous project">←</button>
-    <button type="button" aria-label="Next project">→</button>
+    <button type="button" aria-label="Previous project"><</button>
+    <button type="button" aria-label="Next project">></button>
   `;
   stage.append(controls, track);
   track.className = "project-track";
@@ -226,6 +226,14 @@ if (main && project && Object.hasOwn(data, project)) {
 function showProject(id) {
   const [title, summary, label, intro, heading1, text1, heading2, text2] = data[id];
   document.title = title + " | Kate Osborne";
+
+   // Display the custom Gym Bunny project page
+  const gymPage = document.querySelector("#gym-page");
+
+  if (id === "gym" && gymPage) {
+    main.replaceChildren(gymPage.content.cloneNode(true));
+    return;
+  }
 
   let details = "<p>Mock-up · Project details and screenshots to follow.</p>";
   if (label) {

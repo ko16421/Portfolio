@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220">
+<g stroke="#41315a" stroke-width="3">
+<rect x="85" y="39" width="190" height="143" rx="9" fill="#fffaf3"/>
+<path d="M85 65H275M99 53h6m5 0h6m5 0h6"/>
+<path fill="#bb9cea" d="M110 159v-31h20v31zm37 0v-50h20v50zm37 0v-39h20v39zm37 0V94h20v65z"/>
+<path fill="none" d="M114 112l43-24 37 13 44-25"/>
+</g><text x="43" y="137" font-size="29">✦</text><text x="288" y="78" font-size="33">✧</text></svg>

@@ -7,7 +7,8 @@
     <title>My Projects</title>
 
     <link rel="stylesheet" href="styles.css" />
-    <script defer src="script.js"></script>
+    <script defer src="project-notebook/book.js"></script>
+    <link rel="stylesheet" href="gym-bunny.css" />
   </head>
 
   <body>
@@ -25,27 +26,386 @@
     </header>
 
     <main>
-      <section>
-        <h1>Projects</h1>
-        <div class="tabs">
-          <a href="projects.html#hackathon">Hackathons</a>
-          <a href="projects.html#personal">Personal</a>
-          <a href="projects.html#university">University</a>
+        <div id="project-notebook"></div>
+        <template id="notebook-pages">
+        <link rel="stylesheet" href="project-notebook/book.css" />
+        <div class="notebook">
+            <nav id="categories" aria-label="Project categories"></nav>
+            <div id="mobile">
+            <button aria-label="Previous project">‹</button>
+            <select aria-label="Choose a project"></select>
+            <button aria-label="Next project">›</button>
+            </div>
+            <div id="book">
+            <nav id="tabs" aria-label="Choose a project"></nav>
+            <div class="paper">
+                <div id="spread"></div>
+                <span class="curl" aria-hidden="true"></span>
+            </div>
+            </div>
+            <div class="pager">
+            <button id="prev">← Previous</button>
+            <span id="counter" aria-live="polite"></span>
+            <button id="next">Next →</button>
+            </div>
+            <noscript>Enable JavaScript to browse the project notebook.</noscript>
+
+            <!-- Edit the text inside each project below. The category lists live in book.js. -->
+            <template id="gym" data-title="Gym Bunny">
+            <div class="intro">
+                <span class="award">
+                <svg
+                    viewBox="0 0 40 40"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <path
+                    d="M10 7H30Q30 24 20 24Q10 24 10 7ZM10 10H4Q4 19 13 19M30 10H36Q36 19 27 19M20 24V31M12 35L15 31H25L28 35Z"
+                    />
+                </svg>
+                <mark>Hackathon winner</mark>
+                </span>
+                <h1>
+                Gym
+                <em>Bunny</em>
+                <img src="project-notebook/bunny-right.svg" alt="" />
+                </h1>
+                <p class="lead">
+                A fun, adaptive workout app that keeps you moving with your body's needs.
+                </p>
+            </div>
+            <div class="story">
+                <h2>The problem</h2>
+                <p>
+                Women's hormone levels can fluctuate significantly throughout their cycle, 
+                which can affect their energy levels and overall fitness experience. 
+                
+                Existing fitness apps fail to account for these fluctuations, 
+                expecting us to follow the same routines, and perform at the same level every single day.
+
+                Staying consistent can be hard enough, but without accounting for what 
+                your body needs, even showing up on a low-energy day can feel like a failure.
+                </p>
+                <h2>Keep users engaged</h2>
+                <p>
+                 Geolocation is used to notify the user to check in when they are at their gym.
+                 The check-in conneects to the user's wearables data and offers the user 
+                the opportunity to add mood and time availability information.
+                The app then quickly adapts the user's usual routines to fit how they feel at that moment today.
+                </p>
+                <p class="note">
+                See it in action!
+                <svg
+                    viewBox="0 0 85 36"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                >
+                    <path d="M1 30 Q38 42 79 5 M60 4L80 4L78 21" />
+                </svg>
+                </p>
+            </div>
+            <figure class="demo">
+                <div class="tape">
+                <video
+                    playsinline
+                    controls
+                    preload="none"
+                    poster="project-notebook/videos/gym-bunny.jpg"
+                    aria-label="Gym Bunny workout demonstration"
+                    src="project-notebook/videos/gym-bunny.mp4"
+                ></video>
+                <button id="play" aria-label="Play Gym Bunny demo"></button>
+                </div>
+                <figcaption>Watch demo · 1:35</figcaption>
+            </figure>
+            <div class="more">
+                <div>
+                <h2>During the workout</h2>
+                <p>
+                    The progress bar remains visible while people log their sets and reps.
+                    The user can edit the number of sets and reps they manage for each exercise 
+                    and can give feedback on how they felt during the workout.
+                    The full breakdown sits below the exercises so it doesn’t crowd the
+                    workout screen on a phone.
+                </p>
+                </div>
+                <div>
+                <h2>Next steps for Gym Bunny</h2>
+                <p>
+                    We simulated wearable data for the prototype. 
+                    As a next step, I’d want to see how real data influences recommendations and find out 
+                    how useful users find the adapted workout versus the standard fitness tracking function.
+                </p>
+                </div>
+            </div>
+            </template>
+
+            <!-- Gifter -->
+            <template id="gifter" data-title="Gifter">
+            <div class="intro">
+                <mark>Hackathon winner · Preparing for beta</mark>
+                <h1 class="other">Gifter</h1>
+                <p class="lead">
+                Personalised gift and date ideas inspired by the little things people
+                mention throughout the year.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                I led concept development, coordinated the team and pitched our
+                prototype. The original version used shared messages and calendar
+                events to suggest thoughtful gifts and dates.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/gifter.svg" alt="" /></div>
+                <figcaption>Gifter</figcaption>
+            </figure>
+            <div class="more">
+                <div>
+                <h2>From newsletter to app</h2>
+                <p>
+                    I wanted people to be able to update preferences and revisit good
+                    ideas. The app now centres on individual profiles, with likes,
+                    dislikes and a place to save suggestions. Manual entry also gives
+                    people a way to try Gifter without sharing a conversation.
+                </p>
+                </div>
+                <div>
+                <h2>What I’d test next</h2>
+                <p>
+                    Can someone create a profile and find an idea worth saving? I’d
+                    measure the proportion of first-time recipients who save a
+                    suggestion, then ask what they’d actually buy.
+                </p>
+                </div>
+            </div>
+            </template>
+            <!-- A voice of your own -->
+            <template id="aac" data-title="A voice of your own">
+            <div class="intro">
+                <mark>MSc dissertation · Queen Mary University of London</mark>
+                <h1 class="other">A voice of your own</h1>
+                <p class="lead">
+                Can AI help people with aphasia express themselves in their own style?
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                I built a Python prototype that uses a local language model to turn
+                short, fragmented input into a phrase. To personalise it, I retrieved
+                five relevant examples of the writer’s previous messages.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/aac.svg" alt="" /></div>
+                <figcaption>A voice of your own</figcaption>
+            </figure>
+            <div class="more">
+                <div>
+                <h2>One input, two voices</h2>
+                <p>
+                    “no come tired...sleep” became “I am too tired to come and need to
+                    sleep.” With personalisation it became “I’m actually way too tired
+                    to come and just need to get some sleep.”
+                </p>
+                </div>
+                <div>
+                <h2>What I found</h2>
+                <p>
+                    14 English-speaking adults compared three conditions across 42
+                    trials. Personalised phrases scored highest for meaning,
+                    personalisation, liking and naturalness. Testing with people with
+                    aphasia would be an essential next step.
+                </p>
+                </div>
+            </div>
+            </template>
+            <!-- Haunted Escape -->
+            <template id="haunted" data-title="Haunted Escape">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Haunted Escape</h1>
+                <p class="lead">Hackathon project</p>
+            </div>
+            <div class="story"><!-- Add case study here --></div>
+            <figure class="illustration">
+                <div class="tape">
+                <img src="project-notebook/haunted.svg" alt="" />
+                </div>
+                <figcaption>Haunted Escape</figcaption>
+            </figure>
+            </template>
+            <!-- Pika Dots -->
+            <template id="pika" data-title="Pika Dots">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Pika Dots</h1>
+                <p class="lead">
+                A macOS menu-bar project with tiny desktop companions.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                Tiny companions sit in the macOS menu bar. Each can be assigned to a
+                window for a task such as explaining what’s on screen or helping
+                someone focus.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/pika.svg" alt="" /></div>
+                <figcaption>Pika Dots</figcaption>
+            </figure>
+            </template>
+            <!-- Client–server -->
+            <template id="client" data-title="Client–server">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Client–server</h1>
+                <p class="lead">
+                Exploring how Python clients exchange data with a server over sockets.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                The server listens for connections and keeps track of valid ballots,
+                even when each voter opens a new client session.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/client.svg" alt="" /></div>
+                <figcaption>Client–server</figcaption>
+            </figure>
+            </template>
+            <!-- Book club winner -->
+            <template id="vote" data-title="Book club winner">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Book club winner</h1>
+                <p class="lead">
+                Ranked ballots and instant-runoff voting for our next read.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                Everyone ranks the books they’d like to read. If no book wins a
+                majority, the least popular choice drops out and its votes transfer to
+                the next available preference.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/vote.svg" alt="" /></div>
+                <figcaption>Book club winner</figcaption>
+            </figure>
+            </template>
+            <!-- This portfolio -->
+            <template id="portfolio" data-title="This portfolio">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">This portfolio</h1>
+                <p class="lead">
+                A way to explore my projects and the decisions behind them.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                I wanted visitors to be able to jump straight to a project or flick
+                through my work. The notebook switches from a two-page spread to a
+                single column on narrower screens.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape">
+                <img src="project-notebook/portfolio.svg" alt="" />
+                </div>
+                <figcaption>This portfolio</figcaption>
+            </figure>
+            </template>
+            <!-- Amytis -->
+            <template id="amytis" data-title="Amytis">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Amytis</h1>
+                <p class="lead">University project · Full case study planned</p>
+            </div>
+            <div class="story"><!-- Add case study here --></div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/amytis.svg" alt="" /></div>
+                <figcaption>Amytis</figcaption>
+            </figure>
+            </template>
+            <!-- Measles dashboard -->
+            <template id="measles" data-title="Measles dashboard">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">Measles dashboard</h1>
+                <p class="lead">
+                Visualising published measles case data with Python and the UKHSA API.
+                </p>
+            </div>
+            <div class="story">
+                <p>
+                The dashboard retrieves published measles case data through the UKHSA
+                API and visualises it in Python.
+                </p>
+            </div>
+            <figure class="illustration">
+                <div class="tape">
+                <img src="project-notebook/measles.svg" alt="" />
+                </div>
+                <figcaption>Measles dashboard</figcaption>
+            </figure>
+            </template>
+            <!-- TfL database -->
+            <template id="tfl" data-title="TfL database">
+            <div class="intro">
+                <mark>Project notes</mark>
+                <h1 class="other">TfL database</h1>
+                <p class="lead">University database project</p>
+            </div>
+            <div class="story"><!-- Add case study here --></div>
+            <figure class="illustration">
+                <div class="tape"><img src="project-notebook/tfl.svg" alt="" /></div>
+                <figcaption>TfL database</figcaption>
+            </figure>
+            </template>
         </div>
-      </section>
-      <section id="hackathon">
-        <h2>Hackathons</h2>
-        <div class="grid"></div>
-      </section>
-      <section id="personal">
-        <h2>Personal</h2>
-        <div class="grid"></div>
-      </section>
-      <section id="university">
-        <h2>University</h2>
-        <div class="grid"></div>
-      </section>
+        </template>
+
     </main>
+
+    <!-- Edit the Gym Bunny case study here. -->
+    <template id="gym-page">
+      <article class="gym-case">
+        <a href="projects.html#hackathon">← All projects</a>
+        <div class="gym-intro">
+          <div>
+            <small>Hackathon winner · Encode Hub · December 2026</small>
+            <h1>Gym <em>Bunny</em></h1>
+            <p>What if your workout could change with your energy levels?</p>
+            <p>Gym Bunny helps you choose a routine, track each set and see your progress, with a little encouragement from a pixel bunny.</p>
+          </div>
+          <figure>
+            <video controls playsinline preload="metadata" aria-label="Gym Bunny app demonstration"
+              poster="videos/gym-bunny.jpg" src="videos/gym-bunny.mp4">
+              <a href="videos/gym-bunny.mp4">Watch the demo</a>
+            </video>
+            <figcaption>Product demo · 1 min 35 sec</figcaption>
+          </figure>
+        </div>
+
+        <h2>Adapting the plan</h2>
+        <p>A planned workout can feel very different after a poor night’s sleep. Our team explored how to help someone adjust their routine once they arrive at the gym.</p>
+        <p>We added a short check-in before the workout. The demo shows how someone can review their energy, start a suggested routine and log each set. The progress bar stays visible as they work through the exercises.</p>
+
+        <h2>What I’d test next</h2>
+        <p>We simulated wearable data for the prototype. I’d test whether the check-in helps people choose a suitable workout, and when they’d prefer to skip straight to their routine.</p>
+        <a href="projects.html">Explore more projects →</a>
+      </article>
+    </template>
 
     <footer>
       Kate Osborne 2026.
