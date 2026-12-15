@@ -7,6 +7,10 @@ const study = work.querySelector('#study');
 
 function artwork(project) {
   const art = project.dataset.art;
+  if (['gym', 'amytis', 'gifter'].includes(art)) {
+    const file = art === 'gym' ? 'gym.png' : art + '.webp';
+    return `<div class="picture brand ${art}"><img src="work/images/${file}" alt=""></div>`;
+  }
   return art ? `<div class="picture ${art}"><img src="work/${art}.svg" alt=""></div>` : '';
 }
 

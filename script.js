@@ -51,7 +51,7 @@ const data = {
     "This portfolio",
     "A way to explore my projects and the decisions behind them.",
   ],
-  amytis: ["Amytis", "University project · Full case study planned"],
+  amytis: ["Amytis", "A shared project map for research teams."],
   measles: [
     "Measles dashboard",
     "Visualising published measles case data with Python and the UKHSA API.",
@@ -64,6 +64,10 @@ const groups = {
   university: ["aac", "amytis", "measles", "tfl"],
 };
 function art(k) {
+  if (['gym', 'amytis', 'gifter'].includes(k)) {
+    const file = k === 'gym' ? 'gym.png' : k + '.webp';
+    return `<div class="art brand ${k}"><img src="work/images/${file}" alt=""></div>`;
+  }
   let i = Object.keys(data).indexOf(k);
   return (
     '<svg class=art viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg"><rect width="360" height="220" rx="20" fill="' +

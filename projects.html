@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="work/projects.css" />
     <script defer src="work/projects.js"></script>
+    <link rel="stylesheet" href="work/brands.css" />
   </head>
 
   <body>
@@ -113,7 +114,7 @@
       </template>
 
       <template id="gym" data-title="Gym Bunny" data-groups="hackathon"
-        data-label="Hackathon winner" data-skills="Health & wellbeing · Prototyping" data-art="bunny">
+        data-label="Hackathon winner" data-skills="Health & wellbeing · Prototyping" data-art="gym">
         <p class="lead">A fun, adaptive workout app that keeps you moving with your body's needs.</p>
         <video controls playsinline preload="metadata" poster="work/gym-bunny.jpg" src="work/gym-bunny.mp4" aria-label="Gym Bunny demo"></video>
         <h2>The problem</h2>
@@ -138,6 +139,51 @@
         <p>We simulated wearable data for the prototype. As a next step, I’d want to see how
           real data influences recommendations and find out how useful users find
           the adapted workout versus the standard fitness tracking function.</p>
+      </template>
+
+      <template id="amytis" data-title="Amytis" data-groups="university"
+        data-label="University" data-skills="Interaction design · Prototyping · Evaluation" data-art="amytis">
+        <p class="lead">A shared project map that helps research teams follow experiments, discuss results and bring new collaborators up to speed.</p>
+        <div class="amytis-study">
+          <h2>Where did that decision come from?</h2>
+          <p>When a team discusses an experiment in one tool and records the result in another, a new collaborator has to piece the story together. Amytis explores how to keep that history alongside the work.</p>
+          <h2>Early prototypes</h2>
+          <p>These sketches explore two ways into the same project. You can start with a colleague’s recent activity or open an experiment to reply to a comment.</p>
+          <div class="sketches">
+          <figure>
+            <a href="work/images/activity.webp" target="_blank" rel="noopener"><img src="work/images/activity.webp" alt="Project map showing James’s recent changes and a highlighted experiment." /></a>
+            <figcaption>Following a teammate’s updates. <a href="work/images/activity.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+          <figure>
+            <a href="work/images/comments.webp" target="_blank" rel="noopener"><img src="work/images/comments.webp" alt="A notification opens a reply box on Experiment 2." /></a>
+            <figcaption>Replying directly on an experiment. <a href="work/images/comments.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+          </div>
+          <h2>Discussing a result in context</h2>
+          <p>The small reply box in the sketch left little room for a longer conversation. In the later design, selecting a lab log opens a side panel so the map stays visible while the team reads and replies.</p>
+          <figure>
+            <a href="work/images/discuss.webp" target="_blank" rel="noopener"><img src="work/images/discuss.webp" alt="Discussing a result in context. A discussion attached to Lab Log 2." /></a>
+            <figcaption>A discussion attached to Lab Log 2. <a href="work/images/discuss.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+          <h2>Tracking changes at three levels</h2>
+          <p>The timeline shows which phase the project has reached. The project feed shows what changed across the team. Opening a single item narrows the history to that experiment or document.</p>
+          <figure>
+            <a href="work/images/progress.webp" target="_blank" rel="noopener"><img src="work/images/progress.webp" alt="Tracking changes at three levels. Timeline, project feed and lab log updates." /></a>
+            <figcaption>Timeline, project feed and lab log updates. <a href="work/images/progress.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+          <h2>Helping a new collaborator get started</h2>
+          <p>A newcomer can trace a result back through earlier updates and comments, then see who made each change and who to ask about it.</p>
+          <figure>
+            <a href="work/images/history.webp" target="_blank" rel="noopener"><img src="work/images/history.webp" alt="Helping a new collaborator get started. Project history and team member details." /></a>
+            <figcaption>Project history and team member details. <a href="work/images/history.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+          <h2>What changed after testing</h2>
+          <p>Early evaluations revealed that people were unsure whether they had posted a comment or assigned a task. Explicit send controls made the action clearer. Later feedback led to a shared sidebar for updates and comments.</p>
+          <figure>
+            <a href="work/images/evaluation.webp" target="_blank" rel="noopener"><img src="work/images/evaluation.webp" alt="What changed after testing. Issues and design changes across three prototypes." /></a>
+            <figcaption>Issues and design changes across three prototypes. <a href="work/images/evaluation.webp" target="_blank" rel="noopener">View full size ↗</a></figcaption>
+          </figure>
+        </div>
       </template>
 
       <template id="measles" data-title="Measles dashboard" data-groups="university"
@@ -191,13 +237,7 @@
         
       </template>
 
-      <template id="amytis" data-title="Amytis" data-groups="university"
-        data-label="University" data-skills="" data-art="">
-        <p class="lead">University project</p>
-        
-        <!-- Add case study here -->
-        
-      </template>
+
 
       <template id="tfl" data-title="TfL database" data-groups="university"
         data-label="University" data-skills="" data-art="">
