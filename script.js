@@ -65,7 +65,7 @@ const groups = {
 };
 function art(k) {
   if (['gym', 'amytis', 'gifter'].includes(k)) {
-    const file = k === 'gym' ? 'gym.png' : k + '.webp';
+    const file = k === 'gym' ? 'gym-bunny-sharp.png' : k + '.webp';
     return `<div class="art brand ${k}"><img src="work/images/${file}" alt=""></div>`;
   }
   let i = Object.keys(data).indexOf(k);
